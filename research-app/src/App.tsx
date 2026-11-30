@@ -18,7 +18,7 @@ export default function App(){
   const [scenarioId,setScenarioId]=useState(catalog.scenarios[0].id);
   const scenario=catalog.scenarios.find((s)=>s.id===scenarioId)!;
   return <>
-    <header className="masthead"><div className="brand"><span className="brand-mark">N↗</span><div><h1>NexGen <span>Air Battlespace</span></h1><p>PUBLIC RESEARCH ATLAS</p></div></div><span className="header-note"><i/> Research & visualization</span></header>
+    <header className="masthead"><div className="brand"><span className="brand-mark">N↗</span><div><h1>NexGen <span>Air Battlespace</span></h1><p>PUBLIC RESEARCH ATLAS</p></div></div><a href={`${import.meta.env.BASE_URL}editor/`} className="header-note">Mission Editor</a></header>
     <Workspace key={scenarioId} scenario={scenario} onScenario={setScenarioId}/>
     <footer>Independent research project · Interpretations do not represent official statements by any organization. Illustrative motion does not model aircraft performance.</footer>
   </>;

@@ -37,6 +37,9 @@ jobs:
       - name: Build research app
         working-directory: research-app
         run: npm run build -- --base=/NexGen-Air-Battlespace/research/
+      - name: Build mission editor
+        working-directory: research-app
+        run: npm run editor:build
       - name: Package both sites
         shell: bash
         run: |
@@ -44,6 +47,9 @@ jobs:
           cp index.html script.js styles.css entities.json missions.json _site/
           cp -R images _site/images
           cp -R research-app/dist/. _site/research/
+          mkdir -p _site/research/editor
+          cp -R research-app/editor-dist/. _site/research/editor/
+          test -f _site/research/editor/index.html
           touch _site/.nojekyll
           test -f _site/research/index.html
           test -f _site/research/assets/maps/land.geojson

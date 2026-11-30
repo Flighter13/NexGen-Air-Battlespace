@@ -57,7 +57,7 @@ function Editor() {
     changeDraft(JSON.stringify(template, null, 2));
   };
   return <main>
-    <header><h1>NexGen · Mission & Research Editor</h1><p>Local drafting workspace for platform records, mission phases, actor paths, and network relationships. No automatic publishing.</p></header>
+    <header><a href="../" style={{color:'#79e2cf'}}>Return to research atlas</a><h1>NexGen · Mission & Research Editor</h1><p>Local drafting workspace for platform records, mission phases, actor paths, and network relationships. No automatic publishing.</p></header>
     <section className="layout"><aside>
       <label>Collection<select aria-label="Collection" value={collection} onChange={e => { setCollection(e.target.value as Collection); setRecord(''); setDraft('{}'); setMessage(''); setReady(false); }}>{collections.map(k => <option key={k}>{k}</option>)}</select></label>
       <button onClick={newRecord}>New {collection === 'scenarios' ? 'mission' : 'record'}</button>
