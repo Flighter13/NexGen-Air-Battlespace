@@ -1,64 +1,64 @@
 {
   "id": "02-logistics",
-  "title": "Distributed logistics · mission sequence",
-  "subtitle": "Preposition, disperse, generate and sustain",
-  "description": "A research visualization of the report's distributed CCA sustainment themes, organized around the support cycle rather than a generic stage-support-return sequence.",
+  "title": "2024 TTX · contested CCA logistics",
+  "subtitle": "Forward posture, prepositioning, munitions limits, EW trade-offs",
+  "description": "Mitchell Institute 2024 tabletop-exercise logistics assessments: CCA forward posture in southern Japan and northern Philippines, prepositioned stocks, contested airlift and munitions shortages, and changing kinetic versus electronic-attack CCA sortie mixes.",
   "evidence": "illustrative",
   "citations": [
     {
       "sourceId": "mitchell-report",
-      "locator": "Logistics discussion and Figures 11-12; distributed support, prepositioning and constrained logistics"
+      "locator": "pp. 24–25, Figures 11–12"
     }
   ],
   "assumptions": [
-    "The phase structure reflects logistics themes described in the report, while all displayed geography, quantities, routes and timings are editorial illustration.",
-    "Timeline seconds are presentation time only and do not represent actual sortie generation, transit, maintenance or replenishment durations.",
-    "The visualization does not calculate supply consumption, attrition, throughput, vulnerability or optimal basing.",
-    "Support links are conceptual and do not assert real-world access, basing or transportation plans."
+    "The report identifies southern Japan, Ryukyus, northern Philippines and broader supporting regions, but not actual airfield-level positions or routes for this visual; current map coordinates are fictional editorial markers.",
+    "Reported constrained planning outcomes include sweep team sorties shifting from 96% weapon launch / 4% EW-decoy to 68% / 32%, and SEAD from 76% / 24% to 33% / 67% (Figure 12, p. 25). These are planning shares, not simulated sortie outcomes.",
+    "The 145% cumulative requested-versus-available expendable CCA inventory statistic derives from Figure 11; the map does not model quantities, replenishment, attrition or combat outcomes.",
+    "Timeline seconds, flight paths and unit offsets are illustrations; not the TTX's recorded logistics flows."
   ],
   "duration": 72,
   "phases": [
     {
       "id": "preposition",
-      "title": "Preposition",
+      "title": "Preposition CCA and Munitions",
       "start": 0,
       "end": 12,
-      "narrative": "Introduce forward support resources and replacement capacity positioned before high-risk theater movement becomes more difficult."
+      "narrative": "The teams proposed prepositioning replacement CCA and munitions before contested theater movements (pp. 19, 24)."
     },
     {
       "id": "disperse",
-      "title": "Disperse",
+      "title": "Distributed Launch Posture",
       "start": 12,
       "end": 24,
-      "narrative": "Show CCA and support activity distributed across multiple operating locations rather than concentrated at a single site."
+      "narrative": "Teams considered dispersed sites in southern Japan and northern Philippines to generate CCA sorties closer to the fight (pp. 4, 24)."
     },
     {
       "id": "generate",
-      "title": "Generate Sorties",
+      "title": "Sortie Generation Requirements",
       "start": 24,
       "end": 36,
-      "narrative": "Represent the support network enabling repeated mission generation without assigning real sortie rates or readiness values."
+      "narrative": "The report assessed fuel, munitions, personnel and airlift required for first-week sorties without publishing site-specific generation schedules."
     },
     {
       "id": "replenish",
-      "title": "Replenish",
+      "title": "Resupply Risk and Theater Lift",
       "start": 36,
       "end": 48,
-      "narrative": "Illustrate movement of fuel, munitions, support equipment and replacement capacity as a conceptual logistics relationship."
+      "narrative": "The teams treated C-130 resupply near threatened forward sites as high risk and discussed air-launched CCA and alternate resupply methods (p. 24)."
     },
     {
       "id": "shift",
-      "title": "Shift / Rebase",
+      "title": "Adapt Under Munitions Constraints",
       "start": 48,
       "end": 60,
-      "narrative": "Show units and support relationships moving among distributed sites as conditions change."
+      "narrative": "Dispersed operating concepts and off-runway options were intended to complicate enemy targeting (pp. 4, 24)."
     },
     {
       "id": "sustain",
-      "title": "Sustain Under Constraint",
+      "title": "Constrained Logistics Findings",
       "start": 60,
       "end": 72,
-      "narrative": "Close with constrained sustainment, emphasizing the report's finding that logistics limits can alter force mix and mission support choices."
+      "narrative": "Munitions shortages drove shifts toward EW and decoy CCA; Figure 12 quantifies constrained versus unconstrained sortie-mix estimates."
     }
   ],
   "actors": []

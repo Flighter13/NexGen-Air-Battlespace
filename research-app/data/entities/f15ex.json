@@ -1,0 +1,38 @@
+{
+  "id": "f15ex",
+  "name": "F-15EX Eagle II",
+  "shortName": "F15EX",
+  "category": "crewed",
+  "domain": "air",
+  "function": "fighter",
+  "visualization": {
+    "map": true,
+    "network": true
+  },
+  "claims": [
+    {
+      "text": "Crewed fourth-generation fighter used for standoff counterair activities between strike pulses.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "Figure 5 (p. 18)"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "src": "assets/entities/f15ex.svg",
+    "icon": "assets/entities/f15ex.svg",
+    "alt": "Original schematic top-down depiction of F-15EX Eagle II; not a scale technical drawing",
+    "credit": "NexGen original schematic artwork",
+    "rights": "Original project illustration; approximate aircraft silhouette, not an operational source",
+    "iconCalibration": {
+      "width": 160,
+      "height": 170,
+      "anchorX": 80,
+      "anchorY": 85,
+      "noseHeading": 0
+    }
+  }
+}

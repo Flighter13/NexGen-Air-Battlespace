@@ -2,12 +2,16 @@
   "id": "01-sweep-north",
   "scenarioId": "01-sweep",
   "name": "North CCA group",
-  "role": "Northern study axis",
+  "role": "Mitchell TTX sweep force, schematic routes",
   "evidence": "illustrative",
   "citations": [
     {
+      "sourceId": "mitchell-report",
+      "locator": "Figure 4, p. 18; three conceptual expendable CCA axes; exact tracks not published"
+    },
+    {
       "sourceId": "editorial",
-      "locator": "Starter dataset: group membership, spacing and motion"
+      "locator": "Map coordinates, icon offsets, movement and actor multiplicities are fictional presentation geometry"
     }
   ],
   "motion": {
@@ -36,17 +40,23 @@
   "members": [
     {
       "id": "north",
-      "entityId": "cca-concept",
-      "label": "North CCA group 1",
-      "role": "Northern study axis",
-      "offsetKm": [0, 0]
+      "entityId": "cca-5",
+      "label": "north counterair CCA (concept)",
+      "role": "Weapon/EW CCA functional mix; icon counts do not encode the report's 3:1 ratio",
+      "offsetKm": [
+        0,
+        0
+      ]
     },
     {
       "id": "north-2",
-      "entityId": "cca-concept",
-      "label": "North CCA group 2",
-      "role": "Northern study axis",
-      "offsetKm": [80, -65]
+      "entityId": "cca-11",
+      "label": "north EW CCA (concept)",
+      "role": "Weapon/EW CCA functional mix; icon counts do not encode the report's 3:1 ratio",
+      "offsetKm": [
+        80,
+        -65
+      ]
     }
   ]
 }

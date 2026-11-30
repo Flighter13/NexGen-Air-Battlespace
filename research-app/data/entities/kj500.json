@@ -1,0 +1,38 @@
+{
+  "id": "kj500",
+  "name": "KJ-500 AEW&C",
+  "shortName": "KJ500",
+  "category": "support",
+  "domain": "air",
+  "function": "battle-management",
+  "visualization": {
+    "map": true,
+    "network": true
+  },
+  "claims": [
+    {
+      "text": "PLA airborne early warning aircraft described as an opposing high-value asset in the conceptual missions.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "pp. 17-20"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "src": "assets/entities/kj500.svg",
+    "icon": "assets/entities/kj500.svg",
+    "alt": "Original schematic top-down depiction of KJ-500 AEW&C; not a scale technical drawing",
+    "credit": "NexGen original schematic artwork",
+    "rights": "Original project illustration; approximate aircraft silhouette, not an operational source",
+    "iconCalibration": {
+      "width": 160,
+      "height": 170,
+      "anchorX": 80,
+      "anchorY": 85,
+      "noseHeading": 0
+    }
+  }
+}

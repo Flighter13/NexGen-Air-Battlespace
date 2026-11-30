@@ -2,12 +2,16 @@
   "id": "01-sweep-south",
   "scenarioId": "01-sweep",
   "name": "South CCA group",
-  "role": "Southern study axis",
+  "role": "Mitchell TTX sweep force, schematic routes",
   "evidence": "illustrative",
   "citations": [
     {
+      "sourceId": "mitchell-report",
+      "locator": "Figure 4, p. 18; three conceptual expendable CCA axes; exact tracks not published"
+    },
+    {
       "sourceId": "editorial",
-      "locator": "Starter dataset: group membership and spacing"
+      "locator": "Map coordinates, icon offsets, movement and actor multiplicities are fictional presentation geometry"
     }
   ],
   "keyframes": [
@@ -23,17 +27,23 @@
   "members": [
     {
       "id": "south",
-      "entityId": "cca-concept",
-      "label": "South CCA group 1",
-      "role": "Southern study axis",
-      "offsetKm": [0, 0]
+      "entityId": "cca-5",
+      "label": "south counterair CCA (concept)",
+      "role": "Weapon/EW CCA functional mix; icon counts do not encode the report's 3:1 ratio",
+      "offsetKm": [
+        0,
+        0
+      ]
     },
     {
       "id": "south-2",
-      "entityId": "cca-concept",
-      "label": "South CCA group 2",
-      "role": "Southern study axis",
-      "offsetKm": [80, -65]
+      "entityId": "cca-11",
+      "label": "south EW CCA (concept)",
+      "role": "Weapon/EW CCA functional mix; icon counts do not encode the report's 3:1 ratio",
+      "offsetKm": [
+        80,
+        -65
+      ]
     }
   ]
 }

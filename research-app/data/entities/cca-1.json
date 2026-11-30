@@ -1,0 +1,38 @@
+{
+  "id": "cca-1",
+  "name": "Recoverable counterair CCA-1",
+  "shortName": "CCA-1",
+  "category": "uncrewed",
+  "domain": "air",
+  "function": "cca",
+  "visualization": {
+    "map": true,
+    "network": true
+  },
+  "claims": [
+    {
+      "text": "Recoverable counterair screen; Table 1 describes a fighter-like VLO notional design. This is a notional Mitchell Institute 2024 TTX variant, not a verified production aircraft.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "Table 1 (p. 16), TTX notional CCA; Figures 4-9"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "src": "assets/entities/cca-1.svg",
+    "icon": "assets/entities/cca-1.svg",
+    "alt": "Abstract CCA-1 mission-role symbol, not physical aircraft geometry",
+    "credit": "NexGen original abstract mission-role artwork",
+    "rights": "Original schematic artwork; not a physical aircraft silhouette",
+    "iconCalibration": {
+      "width": 160,
+      "height": 170,
+      "anchorX": 80,
+      "anchorY": 85,
+      "noseHeading": 0
+    }
+  }
+}

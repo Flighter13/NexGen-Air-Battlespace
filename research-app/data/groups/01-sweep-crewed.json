@@ -2,12 +2,16 @@
   "id": "01-sweep-crewed",
   "scenarioId": "01-sweep",
   "name": "Crewed element",
-  "role": "Conceptual teaming",
+  "role": "Mitchell TTX sweep force, schematic routes",
   "evidence": "illustrative",
   "citations": [
     {
+      "sourceId": "mitchell-report",
+      "locator": "Figures 4-5, pp. 17-18, F-22/F-35 sweep follow-on and F-15EX between-pulse concept"
+    },
+    {
       "sourceId": "editorial",
-      "locator": "Starter dataset: group membership and spacing"
+      "locator": "Map coordinates, icon offsets, movement and actor multiplicities are fictional presentation geometry"
     }
   ],
   "keyframes": [
@@ -27,17 +31,23 @@
   "members": [
     {
       "id": "crewed",
-      "entityId": "fighter-concept",
-      "label": "Crewed element 1",
-      "role": "Conceptual teaming",
-      "offsetKm": [0, 0]
+      "entityId": "f22a",
+      "label": "F-22 follow-on (concept)",
+      "role": "Fifth-generation sweep follow-on per Figure 4",
+      "offsetKm": [
+        0,
+        0
+      ]
     },
     {
       "id": "crewed-2",
-      "entityId": "fighter-concept",
-      "label": "Crewed element 2",
-      "role": "Conceptual teaming",
-      "offsetKm": [80, -65]
+      "entityId": "f35a",
+      "label": "F-35 follow-on (concept)",
+      "role": "Fifth-generation sweep follow-on per Figure 4",
+      "offsetKm": [
+        80,
+        -65
+      ]
     }
   ]
 }

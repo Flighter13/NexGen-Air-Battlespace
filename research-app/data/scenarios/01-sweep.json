@@ -1,72 +1,287 @@
 {
   "id": "01-sweep",
-  "title": "CCA sweep · mission sequence",
-  "subtitle": "Probe, expose, support and sustain pressure",
-  "description": "A research visualization of the Mitchell Institute CCA sweep concept, organized into mission-oriented phases rather than generic presentation steps.",
+  "title": "2024 TTX · counterair sweep",
+  "subtitle": "Expendable CCA axes, fighter follow-on, between-pulse pressure",
+  "description": "Mitchell Institute 2024 tabletop-exercise counterair sweep team: three axes of expendable counterair and EW CCA stimulate air defenses ahead of maritime strike pulses; F-22/F-35 follow-on and recoverable CCA-1 with F-15EX sustain pressure between pulses.",
   "evidence": "illustrative",
   "citations": [
     {
       "sourceId": "mitchell-report",
-      "locator": "Figures 4-5; CCA sweep in advance of and between strike pulses"
+      "locator": "pp. 15–18, Figures 3–5"
     }
   ],
   "assumptions": [
-    "The phase sequence is derived from the published conceptual mission flow, but all displayed geography, timings, paths and actor counts remain editorial illustration unless specifically cited.",
-    "Timeline seconds are presentation time only and do not represent aircraft speed, range, sortie duration or readiness.",
-    "Adversary reactions are represented only as abstract mission-context changes; the visualization does not simulate targeting, engagement outcomes or tactical optimization.",
-    "Displayed links indicate explanatory relationships, not verified operational interfaces."
+    "Source-grounded mission roles and three-axis concept from pp. 17-18, Figures 3-5. The three axis lines on this map are conceptual and DO NOT reproduce tabletop team flight coordinates, tactical geometry, or exact force counts.",
+    "The published team's 3:1 air-to-air weapon versus EW CCA mix is a reported planning ratio, not a direct count of displayed icons.",
+    "All path positions, offsets, headings and timeline seconds are editorial visualization, NOT exercise tracks, real airbase locations, performance, engagement geometry, or elapsed mission time.",
+    "Illustration renders one symbol per selected mission role, not the number of aircraft planned. The source's 3:1 air-to-air to electronic-warfare ratio is not represented by icon count.",
+    "Expendable CCA icons use conceptual outbound paths only, not recovery legs; any final stationary display is a visualization artifact, not evidence of survival or loitering.",
+    "Independent aircraft are visually separated by editorial east/north offsets (kilometers) to keep silhouettes legible. These offsets do NOT represent recorded formation spacing, basing locations, or TTX tactical geometry."
   ],
   "duration": 84,
   "phases": [
     {
       "id": "stage",
-      "title": "Stage / Position",
+      "title": "Notional Maritime Strike Context",
       "start": 0,
       "end": 12,
-      "narrative": "Establish the three CCA approach axes and the crewed follow-on element before the sweep begins."
+      "narrative": "Introduce three notional expendable CCA approach axes described in Figure 4; displayed locations are fictional."
     },
     {
       "id": "probe",
-      "title": "CCA Probe",
+      "title": "Three Expendable CCA Axes",
       "start": 12,
       "end": 26,
-      "narrative": "Expendable CCA advance on multiple axes to stimulate and expose defensive responses in the published sweep concept."
+      "narrative": "Expendable CCA carrying air-to-air and EW payload concepts stimulate PLA air defense reactions on three illustrated axes (Figure 4)."
     },
     {
       "id": "reveal",
-      "title": "Reveal / React",
+      "title": "Defense Reactions / Cues",
       "start": 26,
       "end": 38,
-      "narrative": "The visualization highlights the concept's purpose of provoking reactions and revealing defensive activity without modeling the adversary tactically."
+      "narrative": "The team sought to expose reactions and complicate defense decisions; the map does not simulate sensor detection or weapons."
     },
     {
       "id": "follow-on",
-      "title": "Crewed Follow-On",
+      "title": "F-22 / F-35 Follow-On",
       "start": 38,
       "end": 52,
-      "narrative": "A crewed fighter element follows one axis with CCA support, reflecting the report's crewed-uncrewed sweep concept."
+      "narrative": "The TTX sweep concept follows one of the axes with F-22 and F-35 fighters and air-to-air CCA (Figure 4)."
     },
     {
       "id": "pulse-support",
-      "title": "Strike-Pulse Support",
+      "title": "Maritime Strike-Pulse Support",
       "start": 52,
       "end": 64,
-      "narrative": "The sweep is shown as support to a larger strike pulse rather than as an isolated mission."
+      "narrative": "The baseline exercise assumes two maritime strike pulses per day; Figure 3's force numbers are not individual aircraft tracks."
     },
     {
       "id": "between-pulses",
-      "title": "Between-Pulse Pressure",
+      "title": "CCA-1 and F-15EX Pressure",
       "start": 64,
       "end": 76,
-      "narrative": "Recoverable and expendable CCA concepts continue pressure between major strike pulses, including screening and support relationships."
+      "narrative": "Recoverable fighter-like CCA-1 screens support standoff F-15EX and notional ISR or expendable counterair CCA between pulses (Figure 5)."
     },
     {
       "id": "reset",
-      "title": "Reset / Reposition",
+      "title": "Conceptual Next Pulse",
       "start": 76,
       "end": 84,
-      "narrative": "Recoverable elements reposition for the next illustrative cycle. This transition is presentation logic, not a claim about actual operational timing."
+      "narrative": "An explanatory reset shows how the team varied approach-axis geometry between pulses; its path is fictional."
     }
   ],
-  "actors": []
+  "actors": [
+    {
+      "id": "sweep-north",
+      "entityId": "cca-5",
+      "label": "Northern counterair CCA axis",
+      "role": "TTX expendable counterair CCA; one of three conceptual axes",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-start"
+        },
+        {
+          "t": 84,
+          "locationId": "north-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -170,
+        155
+      ]
+    },
+    {
+      "id": "sweep-center",
+      "entityId": "cca-11",
+      "label": "Central EW CCA axis",
+      "role": "TTX expendable EW element; axis assignments are illustrative, not source-specified",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "center-start"
+        },
+        {
+          "t": 84,
+          "locationId": "center-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -180,
+        155
+      ]
+    },
+    {
+      "id": "sweep-south",
+      "entityId": "cca-5",
+      "label": "Southern counterair CCA axis",
+      "role": "TTX expendable counterair CCA; not to numerical scale",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "south-start"
+        },
+        {
+          "t": 84,
+          "locationId": "south-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -175,
+        145
+      ]
+    },
+    {
+      "id": "sweep-f22",
+      "entityId": "f22a",
+      "label": "F-22 follow-on",
+      "role": "TTX fifth-generation fighter follow-on; fictional map trajectory",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "center-start"
+        },
+        {
+          "t": 44,
+          "locationId": "center-area"
+        },
+        {
+          "t": 84,
+          "locationId": "center-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        210,
+        75
+      ]
+    },
+    {
+      "id": "sweep-f35",
+      "entityId": "f35a",
+      "label": "F-35 follow-on",
+      "role": "TTX fifth-generation fighter follow-on; fictional map trajectory",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "center-start"
+        },
+        {
+          "t": 44,
+          "locationId": "center-area"
+        },
+        {
+          "t": 84,
+          "locationId": "center-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        210,
+        -70
+      ]
+    },
+    {
+      "id": "sweep-cca1",
+      "entityId": "cca-1",
+      "label": "CCA-1 recoverable screen",
+      "role": "TTX between-strike recoverable CCA-1 screening standoff fighters; conceptual track",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-start"
+        },
+        {
+          "t": 44,
+          "locationId": "north-area"
+        },
+        {
+          "t": 84,
+          "locationId": "north-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        190,
+        190
+      ]
+    },
+    {
+      "id": "sweep-f15ex",
+      "entityId": "f15ex",
+      "label": "F-15EX standoff",
+      "role": "TTX between-strike fourth-generation launch element; conceptual trajectory",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "south-start"
+        },
+        {
+          "t": 44,
+          "locationId": "south-area"
+        },
+        {
+          "t": 84,
+          "locationId": "south-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        195,
+        -175
+      ]
+    },
+    {
+      "id": "sweep-isr",
+      "entityId": "cca-10",
+      "label": "ISR CCA cueing",
+      "role": "Illustrative stand-in for ISR CCA discussed in Figure 5; variant assignment not specified by report",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-start"
+        },
+        {
+          "t": 44,
+          "locationId": "center-area"
+        },
+        {
+          "t": 84,
+          "locationId": "north-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -190,
+        -165
+      ]
+    }
+  ]
 }

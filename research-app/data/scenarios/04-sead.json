@@ -1,57 +1,60 @@
 {
   "id": "04-sead",
-  "title": "SEAD · mission sequence",
-  "subtitle": "ISR, stimulation, strike and follow-through",
-  "description": "A source-structured visualization of the Mitchell Institute SEAD concept, expanded into a system-of-systems view using documented platform roles and illustrative mission relationships.",
+  "title": "Mitchell TTX · SEAD mission",
+  "subtitle": "24-hour concept: ISR, stimulate, strike, harass and assess",
+  "description": "The Mitchell Institute 2024 SEAD tabletop-exercise concept (Figure 9, pp. 20-21): overlapping ISR, deception, electronic attack and strike activity against notional coastal and surface-action-group air defenses over a 24-hour planning window.",
   "evidence": "illustrative",
   "citations": [
     {
       "sourceId": "mitchell-report",
-      "locator": "Figure 9; SEAD phases across the 24-hour presentation period"
+      "locator": "pp. 20–21, Figure 9"
     }
   ],
   "assumptions": [
-    "Phase names follow the report's conceptual SEAD sequence; displayed geography, timing, actor counts and routes remain editorial illustration.",
-    "Platform roles are documented separately from the illustrative mission package.",
-    "No sensor, weapon, threat, targeting, kill-chain performance or engagement outcome is modeled.",
-    "Relationship lines explain support, data, electronic-attack and teaming functions; they do not assert classified interfaces."
+    "Figure 9 provides a 24-hour conceptual mission sequence, not georeferenced flight tracks or verified engagement results.",
+    "The playback lasts 75 display seconds for navigation; source phases overlap and recur, so screen phase boundaries do not represent actual clock timestamps or strict operational succession.",
+    "Report text p. 20 identifies three orbits of CCA-10/EA-37B and one RC-135 orbit; Figure 9 additionally names CCA-11 with continuous ISR. Both are recorded here without asserting a resolved exact orbit composition.",
+    "TTX CCA-12 was a team-modified concept based on CCA-8; no confirmed physical silhouette or flight path is published. All map placement is editorial.",
+    "Additional CCA-4, CCA-7 and CCA-12 symbols visualize platform participation explicitly documented in Figure 9 and pp. 20–21, not aircraft quantities, tactical formations, actual flight paths or engagement results.",
+    "Expendable CCA icons use conceptual outbound paths only, not recovery legs; any final stationary display is a visualization artifact, not evidence of survival or loitering.",
+    "Independent aircraft are visually separated by editorial east/north offsets (kilometers) to keep silhouettes legible. These offsets do NOT represent recorded formation spacing, basing locations, or TTX tactical geometry."
   ],
   "duration": 75,
   "phases": [
     {
       "id": "continuous-isr",
-      "title": "Continuous ISR",
+      "title": "Phase 1 · Continuous ISR",
       "start": 0,
       "end": 15,
-      "narrative": "Persistent ISR and battle-space awareness form the information layer supporting the SEAD concept."
+      "narrative": "The TTX depicts continuing ISR across the 24-hour concept using CCA-10, EA-37B and RC-135, with CCA-11 also listed in Figure 9."
     },
     {
       "id": "stimulate",
-      "title": "Stimulate / Decoy / Jam",
+      "title": "Phase 2 · Stimulate, Decoy, Jam",
       "start": 15,
       "end": 32,
-      "narrative": "CCA and electronic-attack effects are shown as separate but cooperating mission functions."
+      "narrative": "Notional CCA-9, CCA-11 and CCA-12 pressure and electronically disrupt defensive systems in the exercise concept."
     },
     {
       "id": "strike",
-      "title": "Strike SAGs",
+      "title": "Phase 3 · Strike SAGs",
       "start": 32,
       "end": 49,
-      "narrative": "Crewed and uncrewed strike-support elements enter the same mission package; no engagement outcome is calculated."
+      "narrative": "Figure 9 Phase 3: CCA-4 and CCA-7 alongside crewed penetrating and stand-off aircraft carry the reported strike concept, employing AARGM, LRASM and SiAW against notional surface action groups; depicted positions are illustrative."
     },
     {
       "id": "harass",
-      "title": "Harass / EA",
+      "title": "Phase 4 · Harass and Electronic Attack",
       "start": 49,
       "end": 63,
-      "narrative": "Electronic attack and uncrewed pressure remain active after the primary strike phase."
+      "narrative": "The concept repeats expendable-CCA harassment and electronic attack between strike activities."
     },
     {
       "id": "bda",
-      "title": "Harass & BDA",
+      "title": "Phase 4a · Harass and BDA",
       "start": 63,
       "end": 75,
-      "narrative": "ISR and follow-through effects remain visible to emphasize the mission as an information and effects network rather than a single aircraft action."
+      "narrative": "The exercise depicts ongoing harassment and bomb-damage-assessment functions; no actual assessments are published."
     }
   ],
   "actors": [
@@ -59,7 +62,7 @@
       "id": "sead-isr",
       "entityId": "rc135",
       "label": "ISR element",
-      "role": "Near-real-time intelligence collection and dissemination research role",
+      "role": "RC-135 orbit, conceptual position",
       "keyframes": [
         {
           "t": 0,
@@ -74,13 +77,17 @@
         "path": "linear",
         "heading": "fixed",
         "fixedHeading": 0
-      }
+      },
+      "offsetKm": [
+        0,
+        0
+      ]
     },
     {
       "id": "sead-ew",
       "entityId": "ea37b",
       "label": "Electronic-attack element",
-      "role": "Airborne electronic-attack support",
+      "role": "EA-37B electronic attack support",
       "keyframes": [
         {
           "t": 0,
@@ -98,13 +105,17 @@
       "motion": {
         "path": "smooth",
         "heading": "path"
-      }
+      },
+      "offsetKm": [
+        -155,
+        150
+      ]
     },
     {
       "id": "sead-fighter",
       "entityId": "f35a",
       "label": "Crewed fighter element",
-      "role": "Illustrative crewed strike-support actor",
+      "role": "Crewed aircraft stand-in; exact SEAD type unspecified",
       "keyframes": [
         {
           "t": 0,
@@ -122,21 +133,73 @@
       "motion": {
         "path": "smooth",
         "heading": "path"
-      }
+      },
+      "offsetKm": [
+        -180,
+        155
+      ]
     },
     {
       "id": "sead-cca",
-      "entityId": "cca-concept",
+      "entityId": "cca-11",
       "label": "CCA SEAD element",
-      "role": "Abstract CCA element representing stimulation, electronic attack and strike support",
+      "role": "Expendable EA CCA in conceptual SEAD support",
       "keyframes": [
         {
           "t": 0,
           "locationId": "south-start"
         },
         {
-          "t": 37,
+          "t": 75,
           "locationId": "center-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -170,
+        160
+      ]
+    },
+    {
+      "id": "sead-isr-cca",
+      "entityId": "cca-10",
+      "label": "CCA-10 ISR concept",
+      "role": "TTX notional recoverable ISR CCA; display track illustrative",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-start"
+        },
+        {
+          "t": 37,
+          "locationId": "north-area"
+        },
+        {
+          "t": 75,
+          "locationId": "north-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        165,
+        175
+      ]
+    },
+    {
+      "id": "sead-strike-cca",
+      "entityId": "cca-9",
+      "label": "CCA-9 strike/decoy",
+      "role": "TTX notional expendable strike/decoy; presentation path illustrative",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "south-start"
         },
         {
           "t": 75,
@@ -146,7 +209,91 @@
       "motion": {
         "path": "smooth",
         "heading": "path"
-      }
+      },
+      "offsetKm": [
+        160,
+        -160
+      ]
+    },
+    {
+      "id": "sead-cca4",
+      "entityId": "cca-4",
+      "label": "CCA-4 · strike",
+      "role": "TTX Phase 3 recoverable strike CCA; illustrative track",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "center-start"
+        },
+        {
+          "t": 38,
+          "locationId": "center-area"
+        },
+        {
+          "t": 75,
+          "locationId": "center-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        190,
+        -115
+      ]
+    },
+    {
+      "id": "sead-cca7",
+      "entityId": "cca-7",
+      "label": "CCA-7 · strike",
+      "role": "TTX Phase 3 recoverable strike CCA; illustrative track",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "south-start"
+        },
+        {
+          "t": 38,
+          "locationId": "south-area"
+        },
+        {
+          "t": 75,
+          "locationId": "south-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -155,
+        -135
+      ]
+    },
+    {
+      "id": "sead-cca12",
+      "entityId": "cca-12",
+      "label": "CCA-12 · decoy",
+      "role": "TTX modified expendable loitering-munition concept for Phase 2 and subsequent harassment; no published coordinates",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-start"
+        },
+        {
+          "t": 75,
+          "locationId": "center-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -175,
+        -165
+      ]
     }
   ]
 }

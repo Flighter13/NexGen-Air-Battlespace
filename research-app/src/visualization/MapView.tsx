@@ -190,14 +190,12 @@ export function MapView({
         actorIconLayer(mapActors, onSelect),
         new TextLayer<Actor>({
           id: 'actor-labels',
-          data: mapActors.filter(
-            (a) => a.offsetKm[0] === 0 || a.id === selected,
-          ),
+          data: mapActors.filter((a) => a.id === selected),
           getPosition: (a) => a.position,
           getText: (a) => a.label,
           getSize: 12,
           getColor: [239, 245, 248],
-          getPixelOffset: [0, -23],
+          getPixelOffset: [0, -34],
           background: true,
           getBackgroundColor: [16, 28, 40, 210],
         }),

@@ -1,58 +1,61 @@
 {
   "id": "03-hvaa-protection",
-  "title": "HVAA protection · mission sequence",
-  "subtitle": "Pulse support, ambush alert and decoy operations",
-  "description": "A source-structured visualization of the Mitchell Institute high-value airborne asset protection concept.",
+  "title": "Mitchell TTX · HVAA protection",
+  "subtitle": "Pulse support, ambush alert and decoy LOEs",
+  "description": "Mitchell 2024 tabletop exercise Figures 6-8: three lines of effort used notional expendable and recoverable CCA in concert with F-22s, F-15EX and E-7A/tanker support to complicate the PLA threat to high-value airborne assets.",
   "evidence": "illustrative",
   "citations": [
     {
       "sourceId": "mitchell-report",
-      "locator": "Figures 6-8; HVAA protection lines of effort"
+      "locator": "pp. 19–20, Figures 6–8"
     }
   ],
   "assumptions": [
-    "This starter scenario preserves the report's three lines of effort but uses abstract actors and fictional presentation geography.",
-    "Displayed timing is for explanation only and does not represent real alert cycles, launch timelines or aircraft performance.",
-    "Threat behavior and engagement outcomes are not simulated.",
-    "Additional actors and routes should be added only when supported by cited research."
+    "Mission tasks and platform roles follow Figures 6-8 and page 20 of the February 2025 report; they describe TTX concepts rather than actual flights.",
+    "Figures describe broad areas (Ryukyus, mainland Japan, Guam) but provide no verifiable flight-track coordinates, actual launch times or platform-level observed movements.",
+    "The report states LOE 2 could launch up to four reactive waves per day depending on target availability and expendable CCA allocation could be exhausted in two days; playback seconds are not those timings.",
+    "Map actor positions are fictional study points and do not represent actual E-7A or tanker orbits or adversary engagements.",
+    "Additional symbols visualize selected roles described in Figures 6–8 without asserting source-confirmed counts, coordinates or aircraft assignments. CCA-4 is a labeled recoverable EW-capable proxy, not a verified HVAA team selection.",
+    "Expendable CCA icons use conceptual outbound paths only, not recovery legs; any final stationary display is a visualization artifact, not evidence of survival or loitering.",
+    "Independent aircraft are visually separated by editorial east/north offsets (kilometers) to keep silhouettes legible. These offsets do NOT represent recorded formation spacing, basing locations, or TTX tactical geometry."
   ],
   "duration": 60,
   "phases": [
     {
       "id": "pulse-support",
-      "title": "Pulse Support",
+      "title": "LOE 1 · Protect Strike-Pulse HVAA",
       "start": 0,
       "end": 20,
-      "narrative": "Frame the first line of effort: CCA and crewed aircraft support high-value airborne assets during major strike pulses."
+      "narrative": "F-22s and CCA support the HVAA shield and counter notional KJ-500 threats; the report depicts E-7s and refueling aircraft as protected assets."
     },
     {
       "id": "ambush-alert",
-      "title": "Ambush Alert",
+      "title": "LOE 2 · Ambush Alert",
       "start": 20,
       "end": 40,
-      "narrative": "Frame the second line of effort: reactive waves between strike pulses intended to complicate threats to high-value airborne assets."
+      "narrative": "Reactive expendable counterair waves supported by ISR/EW CCA are considered between pulses, up to four per day depending on target availability (Figure 7)."
     },
     {
       "id": "decoy-operations",
-      "title": "Decoy Operations",
+      "title": "LOE 3 · Decoy and ISR",
       "start": 40,
       "end": 54,
-      "narrative": "Frame the third line of effort: decoy, ISR and electronic-attack effects used between pulses to keep defenses uncertain and help identify targets."
+      "narrative": "Recoverable ISR/EW CCA provide decoy pressure, broad coverage and target-of-opportunity detection between pulses (Figure 8)."
     },
     {
       "id": "reconstitute",
-      "title": "Reconstitute / Repeat",
+      "title": "Reposition / Repeat (Illustrative)",
       "start": 54,
       "end": 60,
-      "narrative": "Reset the explanatory cycle. This transition is illustrative rather than a sourced operational timeline."
+      "narrative": "The report describes initial air-launched and later ground-launched EW CCA from the Ryukyus; the short playback reset is editorial only."
     }
   ],
   "actors": [
     {
       "id": "hvaa-support",
-      "entityId": "support-concept",
-      "label": "HVAA support element",
-      "role": "Abstract protected/supporting airborne element",
+      "entityId": "e7a",
+      "label": "E-7A Wedgetail · HVAA",
+      "role": "TTX protected high-value airborne asset, depicted with E-7A catalog entry; geographic position schematic",
       "keyframes": [
         {
           "t": 0,
@@ -63,13 +66,97 @@
         "path": "linear",
         "heading": "fixed",
         "fixedHeading": 0
-      }
+      },
+      "offsetKm": [
+        0,
+        0
+      ]
     },
     {
       "id": "hvaa-cca",
-      "entityId": "cca-concept",
+      "entityId": "cca-5",
       "label": "CCA protection element",
-      "role": "Abstract CCA element representing the report's protection concepts",
+      "role": "Notional expendable CCA screen",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-start"
+        },
+        {
+          "t": 60,
+          "locationId": "north-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -150,
+        145
+      ]
+    },
+    {
+      "id": "hvaa-f22",
+      "entityId": "f22a",
+      "label": "F-22 shield",
+      "role": "F-22 and CCA in LOE 1; track illustrative",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "center-start"
+        },
+        {
+          "t": 30,
+          "locationId": "center-area"
+        },
+        {
+          "t": 60,
+          "locationId": "center-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        140,
+        125
+      ]
+    },
+    {
+      "id": "hvaa-f15ex",
+      "entityId": "f15ex",
+      "label": "F-15EX launch element",
+      "role": "Day 1 Guam air-launch concept from Figure 6; path not Guam-based actual route",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "south-start"
+        },
+        {
+          "t": 30,
+          "locationId": "south-area"
+        },
+        {
+          "t": 60,
+          "locationId": "south-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        180,
+        -140
+      ]
+    },
+    {
+      "id": "hvaa-ew",
+      "entityId": "cca-4",
+      "label": "Recoverable EW support (proxy)",
+      "role": "Abstract recoverable EW support role; CCA-4's Table 1 capability includes moderate EW, but the HVAA team does not specify this CCA variant",
       "keyframes": [
         {
           "t": 0,
@@ -87,7 +174,67 @@
       "motion": {
         "path": "smooth",
         "heading": "path"
-      }
+      },
+      "offsetKm": [
+        -155,
+        -120
+      ]
+    },
+    {
+      "id": "hvaa-isr",
+      "entityId": "cca-10",
+      "label": "ISR CCA role",
+      "role": "Conceptual ISR support for LOE 2/3, variant assignment not specified by exercise",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "center-start"
+        },
+        {
+          "t": 30,
+          "locationId": "center-area"
+        },
+        {
+          "t": 60,
+          "locationId": "center-start"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -180,
+        155
+      ]
+    },
+    {
+      "id": "hvaa-threat",
+      "entityId": "kj500",
+      "label": "KJ-500 modeled threat",
+      "role": "The paper names the KJ-500 as a priority counterair threat; point and trajectory illustrative",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-area"
+        },
+        {
+          "t": 30,
+          "locationId": "center-area"
+        },
+        {
+          "t": 60,
+          "locationId": "north-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      },
+      "offsetKm": [
+        -190,
+        -165
+      ]
     }
   ]
 }
