@@ -5,6 +5,11 @@
   "category": "uncrewed",
   "claims": [
     {
+      "text": "A September 2026 U.S. Air Force announcement named the FQ-42 Vengeance and FQ-44 Fury Collaborative Combat Aircraft. This naming update does not establish operational deployment or verified aircraft-to-aircraft communications links.",
+      "evidence": "documented",
+      "citations": [{"sourceId": "usaf-fq-2026", "locator": "September 2026 naming announcement"}]
+    },
+    {
       "text": "On March 3, 2025, the Air Force announced YFQ-42A as the designation for the General Atomics CCA prototype.",
       "evidence": "documented",
       "citations": [

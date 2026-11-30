@@ -19,6 +19,16 @@
           "locator": "Table 1 (p. 16), TTX notional CCA; Figures 4-9"
         }
       ]
+    },
+    {
+      "text": "Mitchell Institute tabletop exercise notional design: ISR; recoverable; LO; SAR; LOS; 2,000 nm notional range; 400 lb payload; subsonic. These figures are scenario assumptions, not validated specifications for any real aircraft.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "Table 1, CCA-10"
+        }
+      ]
     }
   ],
   "media": {

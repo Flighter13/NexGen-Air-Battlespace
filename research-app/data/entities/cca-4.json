@@ -19,13 +19,30 @@
           "locator": "Table 1 (p. 16), Figure 9 (p. 21)"
         }
       ]
+    },
+    {
+      "text": "Mitchell Institute tabletop exercise notional design: Counterair; recoverable; VLO; SAR and ATR; LOS+BLOS; 3,000 nm notional range; 5,000 lb payload; subsonic. These figures are scenario assumptions, not validated specifications for any real aircraft.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "Table 1, CCA-4"
+        }
+      ]
     }
   ],
   "media": {
-    "src": "assets/entities/uncrewed.svg",
-    "icon": "assets/entities/uncrewed.svg",
-    "alt": "Schematic category symbol for Notional CCA-4",
-    "credit": "NexGen schematic illustration",
-    "rights": "Generic explanatory symbol, not a platform-accurate silhouette"
+    "src": "assets/entities/cca-4.svg",
+    "icon": "assets/entities/cca-4.svg",
+    "alt": "Distinct notional counterair mission-role symbol; not physical aircraft geometry",
+    "credit": "NexGen original mission-role schematic",
+    "rights": "Original schematic artwork; not a physical aircraft silhouette",
+    "iconCalibration": {
+      "width": 160,
+      "height": 170,
+      "anchorX": 80,
+      "anchorY": 85,
+      "noseHeading": 0
+    }
   }
 }

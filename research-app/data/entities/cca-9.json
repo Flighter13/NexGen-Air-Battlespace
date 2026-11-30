@@ -19,6 +19,16 @@
           "locator": "Table 1 (p. 16), TTX notional CCA; Figures 4-9"
         }
       ]
+    },
+    {
+      "text": "Mitchell Institute tabletop exercise notional design: Strike; expendable; VLO; low-cost SAR; LOS; 600 nm notional range; 500 lb payload; subsonic. These figures are scenario assumptions, not validated specifications for any real aircraft.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "Table 1, CCA-9"
+        }
+      ]
     }
   ],
   "media": {

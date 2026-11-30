@@ -13,6 +13,16 @@
           "locator": "Mission section"
         }
       ]
+    },
+    {
+      "text": "The F-35A's official Air Force fact sheet describes advanced sensors and sensor fusion that improve pilot situational awareness. This does not independently verify a particular F-35-to-CCA tactical datalink or mission arrangement.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "usaf-f35",
+          "locator": "Features section"
+        }
+      ]
     }
   ],
   "media": {
