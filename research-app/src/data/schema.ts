@@ -70,6 +70,18 @@ export const locationSchema = z.object({
   citations,
 });
 
+export const informationCategorySchema = z.enum([
+  'surveillance', 'track', 'threat-warning', 'mission-command', 'status', 'logistics',
+]);
+export const missionTaskSchema = z.object({
+  id, actorId: id, phaseId: id, title: id, description: id,
+  start: time, end: time, evidence, citations,
+});
+export const missionEventSchema = z.object({
+  id, title: id, description: id, at: time, actorIds: z.array(id),
+  evidence, citations,
+});
+
 export const relationshipSchema = z.object({
   id,
   scenarioId: id,
@@ -80,6 +92,10 @@ export const relationshipSchema = z.object({
   function: id.optional(),
   networkId: id.optional(),
   direction: z.enum(['one-way','bidirectional']).default('one-way'),
+  informationCategory: informationCategorySchema.optional(),
+  informationPurpose: id.optional(),
+  transportMechanism: id.optional(),
+  transportVerified: z.boolean().default(false),
   evidence,
   start: time,
   end: time,
@@ -138,6 +154,8 @@ export const scenarioSchema = z.object({
   assumptions: z.array(id).min(1),
   duration: z.number().positive(),
   phases: z.array(z.object({ id, title: id, start: time, end: time, narrative: id })).min(1),
+  tasks: z.array(missionTaskSchema).default([]),
+  events: z.array(missionEventSchema).default([]),
   actors: z.array(z.object({
     id,
     entityId: id,
@@ -154,6 +172,8 @@ export type Entity = z.infer<typeof entitySchema>;
 export type Network = z.infer<typeof networkSchema>;
 export type Location = z.infer<typeof locationSchema>;
 export type Relationship = z.infer<typeof relationshipSchema>;
+export type MissionTask = z.infer<typeof missionTaskSchema>;
+export type MissionEvent = z.infer<typeof missionEventSchema>;
 export type Package = z.infer<typeof packageSchema>;
 export type Scenario = z.infer<typeof scenarioSchema>;
 export type Group = z.infer<typeof groupSchema>;
@@ -213,12 +233,25 @@ export function validateCatalog(c: Catalog): string[] {
       actorIds.add(a.id); has('entities',a.entityId,a.id); checkMotion(a.id,a.keyframes,a.motion);
       let previous=-1; for(const k of a.keyframes){ has('locations',k.locationId,a.id); if(k.t<=previous||k.t>s.duration) errors.push(`${a.id}: keyframes must increase within duration`); previous=k.t; }
     }
+    for(const task of s.tasks){
+      if(!actorIds.has(task.actorId)) errors.push(`${task.id}: missing actor ${task.actorId}`);
+      if(!phaseIds.has(task.phaseId)) errors.push(`${task.id}: missing phase ${task.phaseId}`);
+      if(task.start>=task.end||task.end>s.duration) errors.push(`${task.id}: invalid task interval`);
+      checkCites(task.citations,task.id);
+    }
+    for(const event of s.events){
+      if(event.at>s.duration) errors.push(`${event.id}: event exceeds duration`);
+      event.actorIds.forEach((actor)=>{if(!actorIds.has(actor)) errors.push(`${event.id}: missing actor ${actor}`);});
+      checkCites(event.citations,event.id);
+    }
     c.packages.filter((p)=>p.scenarioId===s.id).forEach((p)=>p.members.forEach((m)=>{ if(!actorIds.has(m)) errors.push(`${p.id}: missing actor ${m}`); }));
   }
 
   for(const r of c.relationships){
     has('scenarios',r.scenarioId,r.id); checkCites(r.citations,r.id); if(r.networkId) has('networks',r.networkId,r.id);
     const s=c.scenarios.find((x)=>x.id===r.scenarioId);
+    if(r.transportVerified && !r.transportMechanism) errors.push(`${r.id}: verified transport requires named mechanism`);
+    if(r.transportMechanism && !r.transportVerified && r.evidence==='documented') errors.push(`${r.id}: unverified transport cannot be documented`);
     if(s){
       const actorIds=[...s.actors.map((a)=>a.id),...c.groups.filter((g)=>g.scenarioId===s.id).flatMap((g)=>g.members.map((m)=>m.id))];
       for(const actor of [r.from,r.to]) if(!actorIds.includes(actor)) errors.push(`${r.id}: missing actor ${actor}`);

@@ -24,10 +24,12 @@ export function MapView({
   state,
   selected,
   onSelect,
+  showRoutes,
 }: {
   state: Snapshot;
   selected: string;
   onSelect: (id: string) => void;
+  showRoutes: boolean;
 }) {
   const container = useRef<HTMLDivElement>(null),
     overlay = useRef<MapboxOverlay | null>(null);
@@ -124,27 +126,29 @@ export function MapView({
   useEffect(() => {
     if (!ready || !overlay.current) return;
 
-    const links = state.relationships.map((r) => ({
+    const mapActors = state.actors.filter((a) => a.entity.visualization.map);
+    const mapIds = new Set(mapActors.map((a) => a.id));
+    const links = state.relationships.filter((r) => mapIds.has(r.from) && mapIds.has(r.to)).map((r) => ({
       ...r,
       source: state.actors.find((a) => a.id === r.from)!.position,
       target: state.actors.find((a) => a.id === r.to)!.position,
     }));
 
     const locationIds = new Set(
-      state.actors.flatMap((a) => a.keyframes.map((k) => k.locationId)),
+      mapActors.flatMap((a) => a.keyframes.map((k) => k.locationId)),
     );
     const locations = catalog.locations.filter((l) => locationIds.has(l.id));
 
     overlay.current.setProps({
       layers: [
-        new PathLayer<Actor>({
+        ...(showRoutes ? [new PathLayer<Actor>({
           id: 'routes',
-          data: state.actors,
+          data: mapActors,
           getPath: (a) => a.route,
           getColor: [99, 153, 173, 90],
           getWidth: 1,
           widthUnits: 'pixels',
-        }),
+        })] : []),
         new ScatterplotLayer({
           id: 'sites',
           data: locations,
@@ -173,7 +177,7 @@ export function MapView({
         }),
         new ScatterplotLayer<Actor>({
           id: 'selection',
-          data: state.actors.filter((a) => a.id === selected),
+          data: mapActors.filter((a) => a.id === selected),
           getPosition: (a) => a.position,
           getRadius: 24,
           radiusUnits: 'pixels',
@@ -183,10 +187,10 @@ export function MapView({
           getLineWidth: 1,
           lineWidthUnits: 'pixels',
         }),
-        actorIconLayer(state.actors, onSelect),
+        actorIconLayer(mapActors, onSelect),
         new TextLayer<Actor>({
           id: 'actor-labels',
-          data: state.actors.filter(
+          data: mapActors.filter(
             (a) => a.offsetKm[0] === 0 || a.id === selected,
           ),
           getPosition: (a) => a.position,
@@ -206,7 +210,7 @@ export function MapView({
             }
           : null,
     });
-  }, [state, ready, selected, onSelect]);
+  }, [state, ready, selected, onSelect, showRoutes]);
 
   return (
     <>

@@ -86,7 +86,9 @@ export function snapshot(scenario: Scenario, t: number, catalog: Catalog) {
     scenario.phases.find((p) => time >= p.start && time < p.end) ??
     scenario.phases[scenario.phases.length - 1];
 
-  return { time, actors, relationships, phase, groups };
+  const activeTasks = scenario.tasks.filter((task) => time >= task.start && time < task.end);
+  const activeEvents = scenario.events.filter((event) => event.at <= time);
+  return { time, actors, relationships, phase, groups, activeTasks, activeEvents };
 }
 
 // Editorial geographic spacing, not formation or aircraft performance modeling.
@@ -104,6 +106,8 @@ export function filterSnapshot(
   return {
     ...state,
     actors,
+    activeTasks: state.activeTasks.filter((task) => ids.has(task.actorId)),
+    activeEvents: state.activeEvents.filter((event) => event.actorIds.some((id) => ids.has(id))),
     relationships: state.relationships.filter(
       (r) => ids.has(r.from) && ids.has(r.to),
     ),
