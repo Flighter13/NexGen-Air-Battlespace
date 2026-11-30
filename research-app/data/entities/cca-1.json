@@ -19,6 +19,16 @@
           "locator": "Table 1 (p. 16), TTX notional CCA; Figures 4-9"
         }
       ]
+    },
+    {
+      "text": "Mitchell Institute tabletop exercise notional design: Counterair; recoverable; VLO; AESA and IRST; LOS+BLOS; 2,000 nm notional range; 7,000 lb payload; supersonic-capable. These figures are scenario assumptions, not validated specifications for any real aircraft.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "Table 1, CCA-1"
+        }
+      ]
     }
   ],
   "media": {

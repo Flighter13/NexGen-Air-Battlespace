@@ -19,13 +19,30 @@
           "locator": "Table 1 (p. 16); Figure 9 (p. 21)"
         }
       ]
+    },
+    {
+      "text": "Mitchell Institute tabletop exercise notional design: Strike; recoverable; not LO; LOS; 3,000 nm notional range; 5,400 lb payload; subsonic; 2 LRASM. These figures are scenario assumptions, not validated specifications for any real aircraft.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "Table 1, CCA-7"
+        }
+      ]
     }
   ],
   "media": {
-    "src": "assets/entities/uncrewed.svg",
-    "icon": "assets/entities/uncrewed.svg",
-    "alt": "Generic symbol for notional CCA-7",
-    "credit": "NexGen schematic illustration",
-    "rights": "Generic explanatory symbol, not a validated configuration"
+    "src": "assets/entities/cca-7.svg",
+    "icon": "assets/entities/cca-7.svg",
+    "alt": "Distinct notional strike mission-role symbol; not physical aircraft geometry",
+    "credit": "NexGen original mission-role schematic",
+    "rights": "Original schematic artwork; not a physical aircraft silhouette",
+    "iconCalibration": {
+      "width": 160,
+      "height": 170,
+      "anchorX": 80,
+      "anchorY": 85,
+      "noseHeading": 0
+    }
   }
 }

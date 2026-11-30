@@ -19,13 +19,23 @@
           "locator": "Table 1 (p. 16), TTX notional CCA; Figures 4-9"
         }
       ]
+    },
+    {
+      "text": "Mitchell Institute tabletop exercise notional design: Counterair; expendable; LO; EO/IR and RF; LOS+BLOS; 1,000 nm plus host range; 500 lb payload; subsonic. These figures are scenario assumptions, not validated specifications for any real aircraft.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "mitchell-report",
+          "locator": "Table 1, CCA-5"
+        }
+      ]
     }
   ],
   "media": {
     "src": "assets/entities/cca-5.svg",
     "icon": "assets/entities/cca-5.svg",
-    "alt": "Abstract CCA-5 mission-role symbol, not physical aircraft geometry",
-    "credit": "NexGen original abstract mission-role artwork",
+    "alt": "Distinct notional expendable mission-role symbol; not physical aircraft geometry",
+    "credit": "NexGen original mission-role schematic",
     "rights": "Original schematic artwork; not a physical aircraft silhouette",
     "iconCalibration": {
       "width": 160,
