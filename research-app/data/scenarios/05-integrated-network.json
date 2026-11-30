@@ -1,0 +1,194 @@
+{
+  "id": "05-integrated-network",
+  "title": "Integrated air mission · network mapping",
+  "subtitle": "Sensors, teaming, electronic attack and sustainment",
+  "description": "Illustrative system-of-systems study linking public aircraft capabilities to conceptual mission dependencies; not a validated operational scenario.",
+  "evidence": "illustrative",
+  "citations": [
+    {
+      "sourceId": "mitchell-report",
+      "locator": "Illustrative mission concepts and force-design discussion"
+    }
+  ],
+  "duration": 80,
+  "assumptions": [
+    "All locations, movement and timings are fictional presentation geometry.",
+    "Connections are analytical or illustrative, not proof of specific data links, command chains, frequencies or aircraft pairings.",
+    "No engagement effectiveness, tactics, outcomes or actual deployment data are simulated."
+  ],
+  "phases": [
+    {
+      "id": "stage",
+      "title": "Stage & sustain",
+      "start": 0,
+      "end": 15,
+      "narrative": "Refueling and force positioning support the notional package."
+    },
+    {
+      "id": "sense",
+      "title": "Collect & share",
+      "start": 15,
+      "end": 30,
+      "narrative": "ISR contributes information; no specific technical interface is asserted."
+    },
+    {
+      "id": "coordinate",
+      "title": "Coordinate & team",
+      "start": 30,
+      "end": 46,
+      "narrative": "Crewed aircraft and CCA show a conceptual teaming relationship."
+    },
+    {
+      "id": "support",
+      "title": "Electronic support",
+      "start": 46,
+      "end": 61,
+      "narrative": "Electronic attack and counterair support complement the mission."
+    },
+    {
+      "id": "recover",
+      "title": "Reposition & sustain",
+      "start": 61,
+      "end": 80,
+      "narrative": "Information and sustainment functions remain visible."
+    }
+  ],
+  "actors": [
+    {
+      "id": "integration-isr",
+      "entityId": "rc135",
+      "label": "ISR collection",
+      "role": "Intelligence collection and dissemination",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-start"
+        },
+        {
+          "t": 80,
+          "locationId": "north-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      }
+    },
+    {
+      "id": "integration-ew",
+      "entityId": "ea37b",
+      "label": "Electronic attack",
+      "role": "Airborne electronic-attack support",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "south-start"
+        },
+        {
+          "t": 80,
+          "locationId": "south-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      }
+    },
+    {
+      "id": "integration-fighter",
+      "entityId": "f35a",
+      "label": "F-35 element",
+      "role": "Crewed fighter and sensor actor",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "center-start"
+        },
+        {
+          "t": 80,
+          "locationId": "center-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      }
+    },
+    {
+      "id": "integration-escort",
+      "entityId": "f22a",
+      "label": "F-22 element",
+      "role": "Counterair research role",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "north-area"
+        },
+        {
+          "t": 80,
+          "locationId": "center-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      }
+    },
+    {
+      "id": "integration-cca",
+      "entityId": "cca-concept",
+      "label": "CCA element",
+      "role": "Illustrative crewed-uncrewed teaming",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "south-area"
+        },
+        {
+          "t": 80,
+          "locationId": "center-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      }
+    },
+    {
+      "id": "integration-tanker",
+      "entityId": "kc46a",
+      "label": "KC-46 tanker",
+      "role": "Aerial refueling support",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "hub"
+        }
+      ],
+      "motion": {
+        "heading": "fixed",
+        "fixedHeading": 0
+      }
+    },
+    {
+      "id": "integration-bomber",
+      "entityId": "b21",
+      "label": "B-21 strike",
+      "role": "Penetrating-strike research role",
+      "keyframes": [
+        {
+          "t": 0,
+          "locationId": "center-area"
+        },
+        {
+          "t": 80,
+          "locationId": "south-area"
+        }
+      ],
+      "motion": {
+        "path": "smooth",
+        "heading": "path"
+      }
+    }
+  ]
+}

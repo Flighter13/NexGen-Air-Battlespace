@@ -1,0 +1,18 @@
+{
+  "id": "integration-strike",
+  "scenarioId": "05-integrated-network",
+  "from": "integration-fighter",
+  "to": "integration-bomber",
+  "type": "coordination",
+  "label": "Mission coordination",
+  "direction": "one-way",
+  "evidence": "analytical",
+  "start": 30,
+  "end": 80,
+  "citations": [
+    {
+      "sourceId": "mitchell-report",
+      "locator": "Illustrative combined mission concept"
+    }
+  ]
+}

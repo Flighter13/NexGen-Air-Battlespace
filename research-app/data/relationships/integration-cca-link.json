@@ -1,0 +1,19 @@
+{
+  "id": "integration-cca-link",
+  "scenarioId": "05-integrated-network",
+  "from": "integration-fighter",
+  "to": "integration-cca",
+  "type": "autonomy",
+  "label": "Crewed–uncrewed teaming",
+  "direction": "bidirectional",
+  "evidence": "analytical",
+  "start": 30,
+  "end": 80,
+  "citations": [
+    {
+      "sourceId": "usaf-agra",
+      "locator": "CCA architecture; actor pairing analytical"
+    }
+  ],
+  "networkId": "agra"
+}

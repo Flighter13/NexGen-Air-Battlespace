@@ -1,0 +1,22 @@
+{
+  "id": "05-integrated-package",
+  "scenarioId": "05-integrated-network",
+  "name": "Integrated research package",
+  "role": "Illustrative ISR, fighter, CCA, EW, tanker and bomber ecosystem",
+  "members": [
+    "integration-isr",
+    "integration-ew",
+    "integration-fighter",
+    "integration-escort",
+    "integration-cca",
+    "integration-tanker",
+    "integration-bomber"
+  ],
+  "evidence": "illustrative",
+  "citations": [
+    {
+      "sourceId": "mitchell-report",
+      "locator": "Conceptual mission package"
+    }
+  ]
+}

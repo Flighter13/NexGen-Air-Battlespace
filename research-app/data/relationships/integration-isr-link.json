@@ -1,0 +1,18 @@
+{
+  "id": "integration-isr-link",
+  "scenarioId": "05-integrated-network",
+  "from": "integration-isr",
+  "to": "integration-fighter",
+  "type": "data",
+  "label": "ISR information contribution",
+  "direction": "one-way",
+  "evidence": "analytical",
+  "start": 15,
+  "end": 80,
+  "citations": [
+    {
+      "sourceId": "usaf-rc135",
+      "locator": "Rivet Joint dissemination; recipient analytical"
+    }
+  ]
+}

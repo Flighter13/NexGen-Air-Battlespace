@@ -1,0 +1,18 @@
+{
+  "id": "integration-ew-link",
+  "scenarioId": "05-integrated-network",
+  "from": "integration-ew",
+  "to": "integration-fighter",
+  "type": "electronic-warfare",
+  "label": "Electronic attack support",
+  "direction": "one-way",
+  "evidence": "analytical",
+  "start": 46,
+  "end": 80,
+  "citations": [
+    {
+      "sourceId": "usaf-ea37b",
+      "locator": "Electronic attack role; scenario link analytical"
+    }
+  ]
+}

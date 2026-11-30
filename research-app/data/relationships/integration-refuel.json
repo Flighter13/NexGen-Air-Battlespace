@@ -1,0 +1,18 @@
+{
+  "id": "integration-refuel",
+  "scenarioId": "05-integrated-network",
+  "from": "integration-tanker",
+  "to": "integration-fighter",
+  "type": "refueling",
+  "label": "Refueling support",
+  "direction": "one-way",
+  "evidence": "analytical",
+  "start": 0,
+  "end": 80,
+  "citations": [
+    {
+      "sourceId": "usaf-kc46",
+      "locator": "KC-46 refueling mission; pairing analytical"
+    }
+  ]
+}

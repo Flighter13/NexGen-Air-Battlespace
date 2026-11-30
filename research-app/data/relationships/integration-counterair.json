@@ -1,0 +1,18 @@
+{
+  "id": "integration-counterair",
+  "scenarioId": "05-integrated-network",
+  "from": "integration-escort",
+  "to": "integration-bomber",
+  "type": "support",
+  "label": "Counterair support",
+  "direction": "one-way",
+  "evidence": "analytical",
+  "start": 30,
+  "end": 80,
+  "citations": [
+    {
+      "sourceId": "usaf-f22",
+      "locator": "Air-dominance mission; escort pairing analytical"
+    }
+  ]
+}
