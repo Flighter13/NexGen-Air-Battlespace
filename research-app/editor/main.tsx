@@ -4,6 +4,7 @@ import { catalog } from '../src/data/catalog';
 import { collectionSchemas, validateRecord, type Collection } from './validation';
 import { MissionForm } from './MissionForm';
 import './style.css';
+import { githubEditUrl, githubHistoryUrl } from './github';
 
 const collections = Object.keys(collectionSchemas) as Collection[];
 function Editor() {
@@ -57,7 +58,7 @@ function Editor() {
     changeDraft(JSON.stringify(template, null, 2));
   };
   return <main>
-    <header><a href="../" style={{color:'#79e2cf'}}>Return to research atlas</a><h1>NexGen · Mission & Research Editor</h1><p>Local drafting workspace for platform records, mission phases, actor paths, and network relationships. No automatic publishing.</p></header>
+    <header><a href="../" style={{color:'#79e2cf'}}>Return to research atlas</a><h1>NexGen · Mission & Research Editor</h1><p>Local drafting workspace for platform records, mission phases, actor paths, and network relationships. GitHub authorizes permanent changes through its own commit interface.</p></header>
     <section className="layout"><aside>
       <label>Collection<select aria-label="Collection" value={collection} onChange={e => { setCollection(e.target.value as Collection); setRecord(''); setDraft('{}'); setMessage(''); setReady(false); }}>{collections.map(k => <option key={k}>{k}</option>)}</select></label>
       <button onClick={newRecord}>New {collection === 'scenarios' ? 'mission' : 'record'}</button>
@@ -69,7 +70,7 @@ function Editor() {
         ? <MissionForm collection={collection} draft={draft} onChange={changeDraft} />
         : <><label htmlFor="json-editor">JSON research record</label><textarea id="json-editor" spellCheck={false} value={draft} onChange={e => changeDraft(e.target.value)} /></>}
       {mode === 'guided' && collection !== 'scenarios' && collection !== 'relationships' && <p>For this collection, use JSON mode. Guided editing is currently available for scenarios and relationships.</p>}
-      <div className="actions"><button onClick={validate}>Validate draft</button><button disabled={!ready} onClick={exportFile}>Export validated JSON</button><label className="import">Import JSON<input type="file" accept=".json,application/json" onChange={e => loadFile(e.target.files?.[0])} /></label></div>
+      <div className="actions"><a href="https://github.com/login" target="_blank" rel="noopener noreferrer">Sign in to GitHub</a><a href={githubHistoryUrl} target="_blank" rel="noopener noreferrer">Revision history</a><button onClick={validate}>Validate draft</button><button disabled={!ready} onClick={exportFile}>Export validated JSON</button><button disabled={!ready} onClick={async () => { try { await navigator.clipboard.writeText(JSON.stringify(JSON.parse(draft), null, 2)); setMessage("Copied validated JSON. Open GitHub edit, check the current record for concurrent changes, paste and propose a commit."); } catch { setMessage("Clipboard unavailable; export JSON instead."); } }}>Copy validated JSON</button>{ready && <a href={githubEditUrl(collection, JSON.parse(draft).id)} target="_blank" rel="noopener noreferrer">Open GitHub edit / commit</a>}<label className="import">Import JSON<input type="file" accept=".json,application/json" onChange={e => loadFile(e.target.files?.[0])} /></label></div>
       <pre role="status">{message || 'Choose a record or create a new draft.'}</pre>
       <p className="note">Export reviewed records to <code>research-app/data/{collection}/</code>. The public app and editor use the same schemas, entity IDs, locations and relationship definitions. Run tests and build before committing.</p>
     </article></section>
