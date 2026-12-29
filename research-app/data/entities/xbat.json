@@ -1,0 +1,24 @@
+{
+  "id": "xbat",
+  "name": "Shield AI X-BAT",
+  "shortName": "X-BAT",
+  "category": "uncrewed",
+  "domain": "air",
+  "function": "autonomy-test",
+  "visualization": {
+    "map": false,
+    "network": false
+  },
+  "claims": [
+    {
+      "text": "Shield AI's December 2026 year-end account reported completion of its first full-scale prototype, ground testing and tethered tests. The aircraft remains in development; the account does not demonstrate operational deployment or mission performance.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "shield-xbat-2026-review",
+          "locator": "X-BAT development summary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "eurofighter",
+  "name": "Eurofighter command-aircraft research",
+  "shortName": "Eurofighter",
+  "category": "crewed",
+  "domain": "air",
+  "function": "fighter",
+  "visualization": {
+    "map": false,
+    "network": false
+  },
+  "claims": [
+    {
+      "text": "Airbus reported a December 2026 teaming demonstration using a Learjet as a surrogate for a Eurofighter and four virtual collaborative aircraft. It was a simulation-supported research demonstration, not a Eurofighter deployment with four physical CCAs.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "airbus-cca-demo-2026-12",
+          "locator": "Official demonstration description"
+        }
+      ]
+    }
+  ]
+}

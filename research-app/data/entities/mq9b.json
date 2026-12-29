@@ -1,0 +1,24 @@
+{
+  "id": "mq9b",
+  "name": "General Atomics MQ-9B SkyGuardian",
+  "shortName": "MQ-9B",
+  "category": "uncrewed",
+  "domain": "air",
+  "function": "isr",
+  "visualization": {
+    "map": false,
+    "network": false
+  },
+  "claims": [
+    {
+      "text": "On December 17, 2026, GA-ASI reported the first MQ-9B flight operated using an upgraded Block 30 ground control station. The test supports compatibility between a newer aircraft and an updated legacy system; it does not establish compatibility with every other platform.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "ga-mq9b-block30-2026-12",
+          "locator": "Flight-test announcement"
+        }
+      ]
+    }
+  ]
+}

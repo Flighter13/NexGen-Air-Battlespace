@@ -1,0 +1,34 @@
+{
+  "id": "mq25a",
+  "name": "Boeing MQ-25A Stingray",
+  "shortName": "MQ-25A",
+  "category": "uncrewed",
+  "domain": "air",
+  "function": "tanker",
+  "visualization": {
+    "map": false,
+    "network": false
+  },
+  "claims": [
+    {
+      "text": "The Navy identifies the Stingray as a carrier air wing aerial-refueling aircraft under development and initial production.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "navy-mq25-production-2026",
+          "locator": "Program description and initial production award"
+        }
+      ]
+    },
+    {
+      "text": "Boeing reported on December 21, 2026, that a developmental MQ-25A ferry flight was completed the previous day, using its ground-control system. This was a test milestone ahead of further evaluation, not a declaration of operational carrier availability.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "boeing-mq25-2026-12",
+          "locator": "Ferry flight announcement"
+        }
+      ]
+    }
+  ]
+}

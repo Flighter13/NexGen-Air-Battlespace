@@ -1,31 +1,13 @@
-# Phase 5: Local research authoring
+# Research authoring
+The deployed editor at /NexGen-Air-Battlespace/research/editor/ provides guided and JSON forms for every catalog collection. New platform and mission records appear in the atlas after publication and deployment.
 
-The editor is an **offline-capable local developer tool**, not part of the GitHub Pages deployment. It imports the existing catalog for reference and never writes to the repository, changes Git, or publishes automatically.
+1. Choose a collection, open a record or create a new one. Guided forms remain editable even when fields are incomplete.
+2. Browser-local drafts persist across reloads where local storage is available. Export a validated JSON copy for backup. Discard only removes the browser draft.
+3. Validate schema, identifiers, and references against the bundled catalog. Source accuracy still requires human review.
+4. Copy validated JSON; open the GitHub edit/create-file link and sign in to a repository-authorized account. For new files use the displayed filename. Verify existing file content for concurrent changes before pasting. Review and commit or propose a pull request.
+5. Changes merged to main trigger the Pages build. Reload after deployment. Publish new sources before records that cite them.
+6. To synchronize the SSD, check git status and fetch main before integrating reviewed commits. Uncommitted local changes must be preserved.
 
-## Start on JDP-LAPTOP2
+For local use from research-app: npm run editor:dev. Run npm test, npm run build -- --base=/NexGen-Air-Battlespace/research/ and npm run editor:build before publishing. The public app and editor share the same data schema.
 
-```powershell
-cd D:\NexGen-Air-Battlespace\research-app
-npm run editor:dev
-```
-
-Visit the local URL printed by Vite. Microsoft Edge is supported.
-
-## Editing
-
-1. Choose a collection and existing record, or select **New record**.
-2. Edit JSON with the original schema and source citations.
-3. Use **Validate draft** to check schema, IDs, scenario references, and citation references against the current bundled catalog.
-4. If valid, click **Export validated JSON**.
-5. Review the file and place it under `research-app/data/<collection>/<id>.json`.
-6. Run `npm test` and `npm run build -- --base=/NexGen-Air-Battlespace/research/` before committing to GitHub.
-
-**Important:** New source records must be committed and reloaded before drafting dependent records; the validation uses the checked-in catalog as its reference set. Validation does not verify the factual accuracy or freshness of publications, so source claims require human review. Importing a file does not save it. JSON downloads are local drafts; no data is automatically published.
-
-## Building
-
-`npm run editor:build` creates a separate `editor-dist/` output. The public research application continues to build into `dist/`. The GitHub Pages deployment workflow packages only the latter. There is no login, server database, network write API, or CMS in this editor.
-
-## Limitations
-
-The editor currently provides a structured, schema-validated **JSON** workspace rather than one form per schema field; it does not automatically merge individual exported records, write directly into the repository, or manage image rights. Those actions intentionally remain part of the review-and-Git workflow.
+This is a static browser editor, not an authenticated write API. GitHub handles authorization and commit review in its own interface. No GitHub tokens are collected or stored. Arbitrary website layout changes still require source-code editing.

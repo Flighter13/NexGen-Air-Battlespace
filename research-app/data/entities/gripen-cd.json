@@ -1,0 +1,24 @@
+{
+  "id": "gripen-cd",
+  "name": "Saab JAS 39 Gripen C/D",
+  "shortName": "Gripen C/D",
+  "category": "crewed",
+  "domain": "air",
+  "function": "fighter",
+  "visualization": {
+    "map": false,
+    "network": false
+  },
+  "claims": [
+    {
+      "text": "Saab announced an additional Swedish Gripen C/D development order worth approximately SEK 1.1 billion on December 21, 2026. It extends an existing upgrade contract; the announcement is not confirmation of completed deliveries.",
+      "evidence": "documented",
+      "citations": [
+        {
+          "sourceId": "saab-gripen-cd-2026-12",
+          "locator": "December 21 press release"
+        }
+      ]
+    }
+  ]
+}
