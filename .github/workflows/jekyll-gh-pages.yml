@@ -39,6 +39,8 @@ jobs:
         run: npm run build -- --base=/NexGen-Air-Battlespace/research/
       - name: Build mission editor
         working-directory: research-app
+        env:
+          VITE_NEXGEN_HOSTED_EDITOR: ${{ vars.NEXGEN_HOSTED_EDITOR }}
         run: npm run editor:build
       - name: Package both sites
         shell: bash

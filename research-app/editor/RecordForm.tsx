@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { catalog } from '../src/data/catalog';
+import { createContext, useContext } from 'react';
+import { catalog as bundledCatalog } from '../src/data/catalog';
+import type { Catalog } from '../src/data/schema';
+const CatalogContext = createContext<Catalog>(bundledCatalog);
 import { collectionSchemas, type Collection } from './validation';
 
 type Value = unknown;
@@ -24,7 +27,7 @@ export function newTemplate(collection: Collection) {
   return JSON.stringify(value, null, 2);
 }
 function Field({schema, name, value, change, depth = 0}: {schema: Shape; name: string; value: Value; change: (v: Value) => void; depth?: number}) {
-  const label = labelFor(name);
+  const catalog=useContext(CatalogContext); const label = labelFor(name);
   if (schema instanceof z.ZodOptional) {
     const inner = schema.unwrap();
     return <div className="optional-field">{value === undefined ? <button type="button" onClick={() => change(seed(inner))}>Add {label}</button> : <><Field schema={inner} name={name} value={value} change={change} depth={depth}/><button type="button" className="secondary" onClick={() => change(undefined)}>Clear {label}</button></>}</div>;
@@ -55,9 +58,9 @@ function Field({schema, name, value, change, depth = 0}: {schema: Shape; name: s
   const long = /description|narrative|notes|text|rights|purpose|assumptions|functions/i.test(name);
   return <label>{label}{long ? <textarea value={String(value ?? '')} onChange={e=>change(e.target.value)}/> : <input value={String(value ?? '')} onChange={e=>change(e.target.value)}/>}</label>;
 }
-export function RecordForm({collection,draft,onChange}:{collection: Collection;draft:string;onChange:(v:string)=>void}) {
+export function RecordForm({collection,draft,onChange,currentCatalog=bundledCatalog}:{collection: Collection;draft:string;onChange:(v:string)=>void;currentCatalog?:Catalog}) {
   let value: Value;
   try { value=JSON.parse(draft); } catch { return <p>Repair the invalid JSON in JSON mode to continue guided editing.</p>; }
   if (!value || typeof value !== 'object' || Array.isArray(value)) return <p>JSON must be an object. Repair it in JSON mode.</p>;
-  return <div className="guided-form"><Field schema={collectionSchemas[collection]} name={collection} value={value} change={v=>onChange(JSON.stringify(v,null,2))}/></div>;
+  return <CatalogContext.Provider value={currentCatalog}><div className="guided-form"><Field schema={collectionSchemas[collection]} name={collection} value={value} change={v=>onChange(JSON.stringify(v,null,2))}/></div></CatalogContext.Provider>;
 }

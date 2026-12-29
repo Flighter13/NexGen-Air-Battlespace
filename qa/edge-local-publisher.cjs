@@ -1,0 +1,45 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const fs=require('node:fs');
+const path=require('node:path');
+const os=require('node:os');
+const origin='http://127.0.0.1:4178';
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'nexgen-editor-qa-'));
+const keyFile=path.join(temp,'launch-key');
+const server=spawn(process.execPath,['--experimental-strip-types','server/local.ts'],{cwd:path.join(__dirname,'../research-app'),env:{...process.env,NEXGEN_TEST_LAUNCH_FILE:keyFile},stdio:['ignore','pipe','pipe'],windowsHide:true});
+(async()=>{
+ let browser;
+ try{
+  for(let i=0;i<100&&!fs.existsSync(keyFile)&&server.exitCode===null;i++)await new Promise(r=>setTimeout(r,100));
+  assert(fs.existsSync(keyFile),'Local service did not start');
+  const key=fs.readFileSync(keyFile,'utf8');fs.rmSync(keyFile,{force:true});
+  const denied=await fetch(origin+'/api/editor/publish',{method:'POST',headers:{origin,'content-type':'application/json'},body:'{}'});
+  assert.equal(denied.status,401,'Unauthenticated publishing must fail');
+  browser=await chromium.launch({channel:'msedge',headless:true});
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(origin+'/#launch='+key,{waitUntil:'networkidle'});
+  await page.getByText('Local Windows authoring session',{exact:true}).waitFor();
+  await page.getByText('Latest GitHub catalog loaded.').waitFor({timeout:30000});
+  assert.equal(new URL(page.url()).hash,'','Launch key must be removed from the browser URL');
+  const session=await page.request.get(origin+'/api/editor/session');
+  assert.equal((await session.json()).authenticated,true);
+  const csrf=await page.request.post(origin+'/api/editor/publish',{headers:{origin,'content-type':'application/json','x-csrf-token':'wrong'},data:{}});
+  assert.equal(csrf.status(),403,'CSRF rejection');
+  await page.getByLabel('Collection',{exact:true}).selectOption('sources');
+  await page.locator('.records button').first().click();
+  await page.getByRole('button',{name:'Validate draft'}).click();
+  await page.getByRole('button',{name:'Publish directly to GitHub'}).waitFor();
+  page.once('dialog',d=>d.accept());
+  await page.getByRole('button',{name:'Publish directly to GitHub'}).click();
+  await page.getByRole('status').getByText('No content changed. GitHub already has this version.').waitFor({timeout:30000});
+  await page.getByRole('button',{name:'Sync SSD and refresh'}).click();
+  await page.getByText(/GitHub catalog refreshed/).waitFor({timeout:30000});
+  await page.getByRole('button',{name:'Sign out'}).click();
+  await page.getByText('Publishing sign-in required',{exact:true}).waitFor();
+  assert.equal((await (await page.request.get(origin+'/api/editor/session')).json()).authenticated,false);
+  assert.deepEqual(errors,[]);
+  console.log('PASS: actual localhost backend, launch authorization, CSRF protection, live GitHub catalog, GUI no-op publish, SSD sync and sign-out. No production data was altered.');
+ }finally{if(browser)await browser.close();server.kill();fs.rmSync(temp,{recursive:true,force:true});}
+})().catch(e=>{console.error(e.message);process.exitCode=1});
